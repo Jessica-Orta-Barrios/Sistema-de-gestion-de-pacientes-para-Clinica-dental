@@ -1,0 +1,12 @@
+/* Pantalla Pacientes (se suma a panel, citas y tratamientos) */
+.item--paciente{grid-template-columns:1fr auto}
+.sub{margin:1.4rem 0 .4rem;font-family:var(--fuente-titulo);font-size:1.35rem;color:var(--vino)}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem 1.4rem;margin:0}
+.datos dt{font-size:.8rem;color:var(--tinta-suave)}
+.datos dd{margin:.1rem 0 0;font-weight:500}
+.bloque .resumen{margin:1.2rem 0 0}
+.item--mini{grid-template-columns:110px 1fr auto;padding:.6rem 0}
+.item--mini .item__costo{font-size:1.15rem}
+.nota{margin:.3rem 0 0;padding:.9rem 1.1rem;border-radius:10px;background:var(--perla);font-size:.95rem;line-height:1.5}
+.nota b{color:var(--vino);font-weight:500}
+@media (max-width:860px){.item--mini{grid-template-columns:90px 1fr}}

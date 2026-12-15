@@ -1,0 +1,48 @@
+/* ===== ANTARE · Panel de recepción (se carga DESPUÉS de panel.css y reutiliza sus variables) ===== */
+
+.vista[hidden]{display:none}
+.vista > .agenda:first-child{margin-top:0}
+
+.agenda__cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 1.2rem;margin-bottom:1rem}
+.agenda__cab h2{margin:0}
+.agenda__herr{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}
+
+/* Campos sueltos (filtros y búsqueda) */
+.agenda input[type="date"],.agenda input[type="search"]{padding:.6rem .8rem;border:1px solid var(--perla-oscuro);border-radius:9px;background:var(--blanco);color:var(--tinta);font:inherit;font-size:.92rem}
+.agenda input[type="search"]{min-width:15rem}
+.campo-inline{display:flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--tinta-suave)}
+
+/* Acciones por cita */
+.acciones{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.4rem}
+.btn-suave{padding:.55rem 1rem;border:1px solid var(--perla-oscuro);border-radius:9px;background:var(--blanco);color:var(--vino);font:inherit;font-size:.9rem;cursor:pointer;transition:background .2s,border-color .2s}
+.btn-suave:hover{background:var(--perla);border-color:var(--vino-medio)}
+.btn-atender:disabled,.btn-suave:disabled{opacity:.55;cursor:default}
+
+/* Tablas */
+.tabla-caja{overflow-x:auto}
+.tabla{width:100%;border-collapse:collapse;font-size:.95rem}
+.tabla th{padding:.7rem .8rem;text-align:left;font-weight:500;font-size:.85rem;color:var(--tinta-suave);border-bottom:2px solid var(--perla-oscuro);white-space:nowrap}
+.tabla td{padding:.85rem .8rem;border-bottom:1px solid var(--perla-oscuro);vertical-align:middle}
+.tabla tr:last-child td{border-bottom:0}
+.tabla .der{text-align:right}
+.tabla .monto{text-align:right;font-family:var(--fuente-titulo);font-size:1.25rem;font-weight:700;color:var(--vino);white-space:nowrap}
+.tabla .nombre{font-weight:500}
+.total-dia{margin:0 0 .8rem;font-family:var(--fuente-titulo);font-size:1.3rem;color:var(--vino)}
+
+/* Ventanas de captura */
+.modal{width:min(520px,92vw);padding:0;border:0;border-radius:18px;background:var(--blanco);color:var(--tinta);box-shadow:0 24px 60px rgba(58,6,13,.35)}
+.modal::backdrop{background:rgba(58,6,13,.55)}
+.modal form{display:flex;flex-direction:column;gap:.9rem;padding:1.6rem 1.8rem}
+.modal h2{margin:0 0 .2rem;font-family:var(--fuente-titulo);font-size:1.8rem;color:var(--vino)}
+.modal label{display:flex;flex-direction:column;gap:.3rem;font-size:.88rem;color:var(--tinta-suave)}
+.modal input,.modal select{padding:.65rem .8rem;border:1px solid var(--perla-oscuro);border-radius:9px;background:var(--blanco);color:var(--tinta);font:inherit;font-size:1rem}
+.modal input:focus,.modal select:focus,.agenda input:focus{border-color:var(--rojo-antare)}
+.fila-2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.modal__pie{display:flex;justify-content:flex-end;gap:.6rem;margin-top:.4rem}
+.form-error{margin:0;padding:.7rem .9rem;border-radius:10px;background:#fbe9ea;color:var(--vino-medio);font-size:.9rem}
+
+@media (max-width:860px){
+  .acciones{grid-column:1 / -1;justify-content:flex-start}
+  .agenda input[type="search"]{min-width:0;width:100%}
+  .fila-2{grid-template-columns:1fr}
+}

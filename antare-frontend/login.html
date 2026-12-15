@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANTARE | Iniciar sesión</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="pantalla">
+
+    <!-- Lado izquierdo: fotografía con corte diagonal (motivo del logo) -->
+    <section class="portada" aria-hidden="true">
+      <img src="img/portada.jpg" alt="">
+    </section>
+
+    <!-- Lado derecho: acceso -->
+    <section class="acceso">
+      <div class="acceso__marco">
+        <img class="acceso__logo" src="img/logo.png" alt="ANTARE Odontología integral y ortodoncia">
+        <h1>Bienvenido a ANTARE</h1>
+        <p class="acceso__sub">Ingresa con tu cuenta para continuar.</p>
+
+        <form id="formLogin" novalidate>
+          <fieldset class="roles">
+            <legend>Ingresar como</legend>
+            <label><input type="radio" name="rol" value="DENTISTA" checked><span>Dentista</span></label>
+            <label><input type="radio" name="rol" value="RECEPCIONISTA"><span>Recepcionista</span></label>
+            <label><input type="radio" name="rol" value="ADMINISTRADOR"><span>Administrador</span></label>
+          </fieldset>
+
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" autocomplete="username" placeholder="nombre@antare.com" required>
+            <small class="error" id="errCorreo"></small>
+          </div>
+
+          <div class="campo">
+            <label for="password">Contraseña</label>
+            <div class="campo__pass">
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+              <button type="button" id="verPass" aria-label="Mostrar contraseña">Ver</button>
+            </div>
+            <small class="error" id="errPass"></small>
+          </div>
+
+          <p class="aviso" id="aviso" role="alert" hidden></p>
+
+          <button class="boton" type="submit" id="btnEntrar">Iniciar sesión</button>
+        </form>
+
+        <p class="acceso__pie">¿Problemas para entrar? Pide apoyo al administrador de la clínica.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api-cliente.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

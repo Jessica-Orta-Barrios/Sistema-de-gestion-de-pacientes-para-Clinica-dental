@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANTARE | Panel de recepción</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/recepcion.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral">
+      <div class="marca">
+        <img src="img/logo.png" alt="Logo de ANTARE">
+        <strong>ANTARE</strong>
+        <small>Odontología integral y ortodoncia</small>
+      </div>
+
+      <nav class="menu" aria-label="Menú principal">
+        <a href="#" data-vista="inicio" class="activo" aria-current="page">Inicio</a>
+        <a href="#" data-vista="citas">Citas</a>
+        <a href="#" data-vista="pacientes">Pacientes</a>
+        <a href="#" data-vista="pagos">Pagos</a>
+      </nav>
+
+      <div class="sesion">
+        <p class="sesion__rol">Recepción</p>
+        <p class="sesion__correo" id="usuarioCorreo"></p>
+        <button type="button" id="btnSalir">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="contenido">
+
+      <!-- ===== INICIO ===== -->
+      <section class="vista" id="vista-inicio">
+        <header class="saludo">
+          <p class="saludo__fecha" id="fecha"></p>
+          <h1 id="saludo">Bienvenida</h1>
+          <p class="saludo__texto">Esta es la agenda de la clínica para hoy.</p>
+        </header>
+
+        <section class="resumen" aria-label="Resumen del día">
+          <article class="dato"><span class="dato__num" id="totHoy">0</span><span>Citas de hoy</span></article>
+          <article class="dato"><span class="dato__num" id="totPorConfirmar">0</span><span>Por confirmar</span></article>
+          <article class="dato"><span class="dato__num" id="totCobrado">$0.00</span><span>Cobrado hoy</span></article>
+        </section>
+
+        <section class="agenda">
+          <div class="agenda__cab">
+            <h2>Agenda de hoy</h2>
+            <button type="button" class="btn-atender" data-nueva-cita>Nueva cita</button>
+          </div>
+          <ul class="lista" id="listaInicio"></ul>
+          <p class="vacio" id="vacioInicio" hidden></p>
+        </section>
+      </section>
+
+      <!-- ===== CITAS ===== -->
+      <section class="vista" id="vista-citas" hidden>
+        <section class="agenda">
+          <div class="agenda__cab">
+            <h2>Citas</h2>
+            <div class="agenda__herr">
+              <label class="campo-inline" for="filtroFecha">Fecha
+                <input type="date" id="filtroFecha">
+              </label>
+              <button type="button" class="btn-atender" data-nueva-cita>Nueva cita</button>
+            </div>
+          </div>
+          <ul class="lista" id="listaCitas"></ul>
+          <p class="vacio" id="vacioCitas" hidden></p>
+        </section>
+      </section>
+
+      <!-- ===== PACIENTES ===== -->
+      <section class="vista" id="vista-pacientes" hidden>
+        <section class="agenda">
+          <div class="agenda__cab">
+            <h2>Pacientes</h2>
+            <div class="agenda__herr">
+              <input type="search" id="buscaPaciente" placeholder="Buscar por nombre o teléfono" aria-label="Buscar paciente">
+              <button type="button" class="btn-atender" id="btnNuevoPaciente">Nuevo paciente</button>
+            </div>
+          </div>
+          <div class="tabla-caja">
+            <table class="tabla">
+              <thead><tr><th>Paciente</th><th>Edad</th><th>Teléfono</th><th>Correo</th><th></th></tr></thead>
+              <tbody id="cuerpoPacientes"></tbody>
+            </table>
+          </div>
+          <p class="vacio" id="vacioPacientes" hidden></p>
+        </section>
+      </section>
+
+      <!-- ===== PAGOS ===== -->
+      <section class="vista" id="vista-pagos" hidden>
+        <section class="agenda">
+          <div class="agenda__cab">
+            <h2>Pagos</h2>
+            <div class="agenda__herr">
+              <label class="campo-inline" for="filtroPagos">Fecha
+                <input type="date" id="filtroPagos">
+              </label>
+              <button type="button" class="btn-atender" id="btnNuevoPago">Registrar pago</button>
+            </div>
+          </div>
+          <p class="total-dia" id="totalPagos"></p>
+          <div class="tabla-caja">
+            <table class="tabla">
+              <thead><tr><th>Concepto</th><th>Paciente</th><th>Método</th><th class="der">Cantidad</th></tr></thead>
+              <tbody id="cuerpoPagos"></tbody>
+            </table>
+          </div>
+          <p class="vacio" id="vacioPagos" hidden></p>
+        </section>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===== Ventanas de captura ===== -->
+  <dialog class="modal" id="dlgCita" aria-labelledby="tCita">
+    <form id="formCita" novalidate>
+      <h2 id="tCita">Nueva cita</h2>
+      <label>Paciente
+        <select id="citaPaciente" required></select>
+      </label>
+      <label>Dentista
+        <select id="citaDentista" required></select>
+      </label>
+      <div class="fila-2">
+        <label>Fecha
+          <input type="date" id="citaFecha" required>
+        </label>
+        <label>Hora
+          <select id="citaHora" required></select>
+        </label>
+      </div>
+      <label>Motivo
+        <input type="text" id="citaMotivo" maxlength="150" placeholder="Ej. Revisión dental">
+      </label>
+      <p class="form-error" id="errCita" role="alert" hidden></p>
+      <div class="modal__pie">
+        <button type="button" class="btn-suave" data-cerrar>Cancelar</button>
+        <button type="submit" class="btn-atender">Guardar cita</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="dlgPaciente" aria-labelledby="tPaciente">
+    <form id="formPaciente" novalidate>
+      <h2 id="tPaciente">Nuevo paciente</h2>
+      <label>Nombre(s)
+        <input type="text" id="pNombre" maxlength="40" required>
+      </label>
+      <div class="fila-2">
+        <label>Apellido paterno
+          <input type="text" id="pApellidoP" maxlength="40">
+        </label>
+        <label>Apellido materno
+          <input type="text" id="pApellidoM" maxlength="40">
+        </label>
+      </div>
+      <div class="fila-2">
+        <label>Fecha de nacimiento
+          <input type="date" id="pNacimiento">
+        </label>
+        <label>Edad
+          <input type="number" id="pEdad" min="1" max="120" required>
+        </label>
+      </div>
+      <label>Teléfono
+        <input type="tel" id="pTelefono" maxlength="15" required>
+      </label>
+      <label>Correo electrónico
+        <input type="email" id="pCorreo" maxlength="80">
+      </label>
+      <p class="form-error" id="errPaciente" role="alert" hidden></p>
+      <div class="modal__pie">
+        <button type="button" class="btn-suave" data-cerrar>Cancelar</button>
+        <button type="submit" class="btn-atender">Guardar paciente</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="dlgPago" aria-labelledby="tPago">
+    <form id="formPago" novalidate>
+      <h2 id="tPago">Registrar pago</h2>
+      <label>Cita
+        <select id="pagoCita" required></select>
+      </label>
+      <div class="fila-2">
+        <label>Método de pago
+          <select id="pagoMetodo" required>
+            <option value="Efectivo">Efectivo</option>
+            <option value="Tarjeta">Tarjeta</option>
+            <option value="Transferencia">Transferencia</option>
+          </select>
+        </label>
+        <label>Cantidad (MXN)
+          <input type="number" id="pagoCantidad" min="0.01" step="0.01" required>
+        </label>
+      </div>
+      <label>Concepto
+        <input type="text" id="pagoConcepto" maxlength="100" placeholder="Ej. Pago de limpieza dental">
+      </label>
+      <p class="form-error" id="errPago" role="alert" hidden></p>
+      <div class="modal__pie">
+        <button type="button" class="btn-suave" data-cerrar>Cancelar</button>
+        <button type="submit" class="btn-atender">Guardar pago</button>
+      </div>
+    </form>
+  </dialog>
+
+  <p class="toast" id="toast" role="status" hidden></p>
+
+  <script src="js/api-cliente.js"></script>
+  <script src="js/panel-recepcionista.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANTARE | Citas</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/citas.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral">
+      <div class="marca">
+        <img src="img/logo.png" alt="Logo de ANTARE">
+        <strong>ANTARE</strong>
+        <small>Odontología integral y ortodoncia</small>
+      </div>
+      <nav class="menu" aria-label="Menú principal">
+        <a href="panel-dentista.html">Inicio</a>
+        <a href="citas-dentista.html" class="activo" aria-current="page">Citas</a>
+        <a href="pacientes-dentista.html">Pacientes</a>
+        <a href="historial-dentista.html">Historial clínico</a>
+        <a href="tratamientos-dentista.html">Tratamientos</a>
+      </nav>
+      <div class="sesion">
+        <p class="sesion__rol">Dentista</p>
+        <p class="sesion__correo" id="usuarioCorreo"></p>
+        <button type="button" id="btnSalir">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="contenido">
+      <header class="encabezado">
+        <h1>Citas</h1>
+        <p>Consulta tu agenda y actualiza el estado de cada cita.</p>
+      </header>
+
+      <form class="filtros" id="filtros">
+        <label>Desde <input type="date" id="fDesde"></label>
+        <label>Hasta <input type="date" id="fHasta"></label>
+        <label>Estado
+          <select id="fEstado">
+            <option value="">Todos</option>
+            <option value="PENDIENTE">Pendiente</option>
+            <option value="CONFIRMADA">Confirmada</option>
+            <option value="ATENDIDA">Atendida</option>
+            <option value="CANCELADA">Cancelada</option>
+          </select>
+        </label>
+        <button type="submit">Buscar</button>
+      </form>
+
+      <section class="agenda">
+        <p class="cuenta" id="cuenta"></p>
+        <ul class="lista" id="listaCitas"></ul>
+        <p class="vacio" id="vacio" hidden></p>
+      </section>
+    </main>
+  </div>
+  <p class="toast" id="toast" role="status" hidden></p>
+
+  <script src="js/api-cliente.js"></script>
+  <script src="js/dentista-comun.js"></script>
+  <script src="js/citas-dentista.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+/* ===== ANTARE · Panel del dentista (misma paleta vino/rojo/blanco del login) ===== */
+:root {
+  --vino-profundo:#3a060d; --vino:#5e0b15; --vino-medio:#7d1120; --rojo-antare:#e31b23;
+  --blanco:#fff; --perla:#f6ecee; --perla-oscuro:#ead8dc; --tinta:#2b0a10; --tinta-suave:#7a5b61;
+  --fuente-titulo:"Cormorant Garamond",Georgia,serif;
+  --fuente-cuerpo:"Jost","Segoe UI",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--fuente-cuerpo);background:var(--perla);color:var(--tinta);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--rojo-antare);outline-offset:2px}
+
+.app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+
+/* ----- Lateral ----- */
+.lateral{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:2rem 1.4rem;color:var(--blanco);
+  background:radial-gradient(500px 360px at 90% 0%,var(--vino-medio) 0%,transparent 65%),linear-gradient(170deg,var(--vino) 0%,var(--vino-profundo) 100%)}
+.marca{text-align:center;padding-bottom:1.6rem;border-bottom:1px solid rgba(255,255,255,.18)}
+.marca img{width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 10px 28px rgba(0,0,0,.35)}
+.marca strong{display:block;margin-top:1rem;font-family:var(--fuente-titulo);font-size:2rem;font-weight:600;letter-spacing:.2em;padding-left:.2em}
+.marca small{display:block;margin-top:.2rem;font-size:.8rem;font-weight:300;color:rgba(255,255,255,.72)}
+
+.menu{display:flex;flex-direction:column;gap:.25rem;margin-top:1.6rem}
+.menu a{padding:.8rem 1rem;border-radius:10px;color:rgba(255,255,255,.8);text-decoration:none;font-size:1rem;border-left:3px solid transparent;transition:background .2s,color .2s}
+.menu a:hover{background:rgba(255,255,255,.08);color:var(--blanco)}
+.menu a.activo{background:rgba(255,255,255,.14);color:var(--blanco);border-left-color:var(--rojo-antare);font-weight:500}
+
+.sesion{margin-top:auto;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.18)}
+.sesion__rol{margin:0;font-family:var(--fuente-titulo);font-size:1.3rem}
+.sesion__correo{margin:.15rem 0 .9rem;font-size:.85rem;font-weight:300;color:rgba(255,255,255,.72);word-break:break-all}
+.sesion button{width:100%;padding:.7rem;border:1px solid rgba(255,255,255,.4);border-radius:10px;background:transparent;color:var(--blanco);font:inherit;cursor:pointer;transition:background .2s,color .2s}
+.sesion button:hover{background:var(--blanco);color:var(--vino)}
+
+/* ----- Contenido ----- */
+.contenido{padding:2rem clamp(1.2rem,4vw,3rem) 3rem;max-width:1100px}
+
+/* Elemento memorable: banda vino con el corte diagonal del logo */
+.saludo{position:relative;overflow:hidden;padding:2.2rem 2.4rem;border-radius:18px;color:var(--blanco);
+  background:linear-gradient(120deg,var(--vino-profundo),var(--vino) 55%,var(--vino-medio));
+  box-shadow:0 18px 40px rgba(58,6,13,.25)}
+.saludo::after{content:"";position:absolute;top:0;right:0;width:34%;height:100%;background:var(--rojo-antare);opacity:.9;clip-path:polygon(55% 0,100% 0,100% 100%,0 100%)}
+.saludo::before{content:"";position:absolute;top:0;right:0;width:46%;height:100%;background:rgba(255,255,255,.1);clip-path:polygon(60% 0,100% 0,100% 100%,0 100%)}
+.saludo > *{position:relative;z-index:1}
+.saludo__fecha{margin:0;font-size:.95rem;font-weight:300;color:rgba(255,255,255,.8);text-transform:capitalize}
+.saludo h1{margin:.3rem 0;font-family:var(--fuente-titulo);font-size:clamp(2rem,4.2vw,3rem);font-weight:600;line-height:1.1}
+.saludo__texto{margin:0;font-weight:300;color:rgba(255,255,255,.85)}
+
+.resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.4rem 0}
+.dato{background:var(--blanco);border-radius:14px;padding:1.2rem 1.4rem;border-left:4px solid var(--rojo-antare);box-shadow:0 6px 18px rgba(94,11,21,.08);display:flex;flex-direction:column;color:var(--tinta-suave)}
+.dato__num{font-family:var(--fuente-titulo);font-size:2.8rem;font-weight:700;line-height:1;color:var(--vino)}
+
+.agenda{background:var(--blanco);border-radius:18px;padding:1.6rem 1.8rem;box-shadow:0 6px 18px rgba(94,11,21,.08)}
+.agenda h2{margin:0 0 1rem;font-family:var(--fuente-titulo);font-size:1.8rem;color:var(--vino)}
+.lista{list-style:none;margin:0;padding:0}
+.cita{display:grid;grid-template-columns:78px 1fr auto auto;gap:1rem;align-items:center;padding:1rem 0;border-top:1px solid var(--perla-oscuro)}
+.cita:first-child{border-top:0}
+.cita__hora{font-family:var(--fuente-titulo);font-size:1.6rem;font-weight:700;color:var(--vino)}
+.cita__paciente{margin:0;font-weight:500}
+.cita__motivo{margin:.1rem 0 0;font-size:.9rem;font-weight:300;color:var(--tinta-suave)}
+.estado{padding:.3rem .8rem;border-radius:999px;font-size:.8rem;font-weight:500;background:var(--perla);color:var(--vino)}
+.estado.CONFIRMADA{background:var(--vino);color:var(--blanco)}
+.estado.ATENDIDA{background:#e6f1ea;color:#1f5a35}
+.estado.CANCELADA{background:var(--perla-oscuro);color:var(--tinta-suave)}
+.btn-atender{padding:.55rem 1rem;border:0;border-radius:9px;background:var(--rojo-antare);color:var(--blanco);font:inherit;font-size:.9rem;cursor:pointer;transition:background .2s}
+.btn-atender:hover{background:var(--vino-medio)}
+.vacio{margin:1rem 0 0;padding:1.4rem;border-radius:12px;background:var(--perla);color:var(--tinta-suave);text-align:center}
+
+.toast{position:fixed;left:50%;bottom:1.6rem;transform:translateX(-50%);margin:0;padding:.85rem 1.4rem;border-radius:12px;background:var(--vino-profundo);color:var(--blanco);box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:10}
+
+/* ----- Móvil ----- */
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .lateral{position:static;height:auto;padding:1.2rem}
+  .marca{display:flex;align-items:center;gap:.9rem;text-align:left;padding-bottom:1rem}
+  .marca img{width:56px;height:56px}
+  .marca strong{margin:0;font-size:1.5rem}
+  .menu{flex-direction:row;overflow-x:auto;margin-top:1rem}
+  .menu a{white-space:nowrap}
+  .sesion{display:flex;align-items:center;gap:.8rem;margin-top:1rem}
+  .sesion__correo{display:none}
+  .sesion button{width:auto;margin-left:auto;padding:.5rem 1rem}
+  .resumen{grid-template-columns:1fr}
+  .cita{grid-template-columns:64px 1fr;row-gap:.5rem}
+  .saludo::after{width:22%}.saludo::before{width:30%}
+}
+
+/* Ajustes: fecha, n�meros y pantallas bajas */
+.saludo__fecha{text-transform:none}
+.saludo__fecha::first-letter{text-transform:uppercase}
+.dato__num,.cita__hora{font-variant-numeric:lining-nums}
+.lateral{overflow-y:auto}
+@media (max-height:820px) and (min-width:861px){
+  .lateral{padding:1.2rem}
+  .marca{padding-bottom:1rem}
+  .marca img{width:64px;height:64px}
+  .marca strong{margin-top:.6rem;font-size:1.6rem}
+  .menu{margin-top:1rem}
+  .menu a{padding:.6rem 1rem}
+  .sesion{padding-top:.8rem}
+}

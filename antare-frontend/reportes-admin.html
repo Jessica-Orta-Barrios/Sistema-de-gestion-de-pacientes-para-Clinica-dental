@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANTARE | Reportes</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/citas.css">
+  <link rel="stylesheet" href="css/tratamientos.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/admin-modulos.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral" id="lateral"></aside>
+    <main class="contenido">
+      <header class="saludo">
+        <p class="saludo__fecha">Administración</p>
+        <h1>Reportes</h1>
+        <p class="saludo__texto">Ingresos, tratamientos y saldos de la clínica.</p>
+      </header>
+<section class="resumen resumen--admin" aria-label="Indicadores"><article class="dato"><span class="dato__num" id="nPacientes">0</span><span>Pacientes</span></article><article class="dato"><span class="dato__num" id="nAtendidas">0</span><span>Citas atendidas</span></article><article class="dato"><span class="dato__num" id="nIngresos">0</span><span>Ingresos totales</span></article><article class="dato"><span class="dato__num" id="nSaldo">0</span><span>Saldo pendiente</span></article></section>
+<section class="bloque"><h2>Ingresos por mes</h2><div class="adm-barra"><label>Desde<input type="date" id="fDesde"></label><label>Hasta<input type="date" id="fHasta"></label></div><div class="adm-tabla-wrap"><table class="adm-tabla"><thead><tr><th>Mes</th><th>Método</th><th>Pagos</th><th>Total</th></tr></thead><tbody id="tIngresos"></tbody></table></div><p id="totalIngresos"></p></section>
+<section class="bloque"><h2>Tratamientos aplicados</h2><div class="adm-tabla-wrap"><table class="adm-tabla"><thead><tr><th>Tratamiento</th><th>Veces aplicado</th><th>Total facturado</th></tr></thead><tbody id="tTratamientos"></tbody></table></div></section>
+<section class="bloque"><h2>Saldos pendientes</h2><div class="adm-tabla-wrap"><table class="adm-tabla"><thead><tr><th>Paciente</th><th>Tratamientos</th><th>Pagado</th><th>Pendiente</th></tr></thead><tbody id="tSaldos"></tbody></table></div></section>
+    </main>
+  </div>
+  <p class="toast" id="toast" role="status" hidden></p>
+  <script src="js/api-cliente.js" charset="utf-8"></script>
+  <script src="js/admin-comun.js" charset="utf-8"></script>
+  <script src="js/reportes-admin.js" charset="utf-8"></script>
+</body>
+</html>

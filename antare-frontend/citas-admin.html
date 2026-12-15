@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANTARE | Citas</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/citas.css">
+  <link rel="stylesheet" href="css/tratamientos.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/admin-modulos.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral" id="lateral"></aside>
+
+    <main class="contenido">
+      <header class="saludo">
+        <p class="saludo__fecha">Administración</p>
+        <h1>Citas</h1>
+        <p class="saludo__texto">Agenda, reprograma y da seguimiento a las citas de la clínica.</p>
+      </header>
+
+      <section class="bloque">
+        <div class="adm-barra">
+          <label>Desde<input type="date" id="fDesde"></label>
+          <label>Hasta<input type="date" id="fHasta"></label>
+          <label>Estado
+            <select id="fEstado">
+              <option value="">Todos</option>
+              <option value="PENDIENTE">Pendiente</option>
+              <option value="CONFIRMADA">Confirmada</option>
+              <option value="ATENDIDA">Atendida</option>
+              <option value="CANCELADA">Cancelada</option>
+            </select>
+          </label>
+          <button type="button" class="adm-btn adm-btn--sec" id="btnLimpiar">Limpiar filtros</button>
+          <button type="button" class="adm-btn" id="btnNueva">Nueva cita</button>
+        </div>
+        <div class="adm-tabla-wrap">
+          <table class="adm-tabla">
+            <thead><tr><th>Fecha</th><th>Hora</th><th>Paciente</th><th>Dentista</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+        <p class="vacio" id="sinFilas" hidden>No hay citas con esos filtros.</p>
+        <div class="adm-pag">
+          <button type="button" class="adm-btn adm-btn--sec adm-btn--mini" id="ant">Anterior</button>
+          <span id="pagInfo"></span>
+          <button type="button" class="adm-btn adm-btn--sec adm-btn--mini" id="sig">Siguiente</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Ventana: nueva / reprogramar -->
+  <dialog class="adm-dlg" id="dlgForm">
+    <h2 id="formTitulo">Nueva cita</h2>
+    <form id="form" novalidate>
+      <div class="adm-grid">
+        <div class="adm-campo"><label for="cFecha">Fecha *</label><input id="cFecha" type="date"></div>
+        <div class="adm-campo"><label for="cHora">Hora *</label><input id="cHora" type="time"></div>
+        <div class="adm-campo adm-campo--ancho"><label for="cPaciente">Paciente *</label><select id="cPaciente"></select></div>
+        <div class="adm-campo adm-campo--ancho"><label for="cDentista">Dentista *</label>
+          <select id="cDentista"></select>
+          <input id="cDentistaTxt" placeholder="Cédula del dentista (ej. CED001)" maxlength="18" hidden>
+        </div>
+        <div class="adm-campo"><label for="cRecep">Recepcionista *</label>
+          <select id="cRecep"></select>
+          <input id="cRecepTxt" type="number" min="1" placeholder="ID de recepcionista" hidden>
+        </div>
+        <div class="adm-campo" id="cEstadoWrap"><label for="cEstado">Estado inicial</label>
+          <select id="cEstado"><option value="PENDIENTE">Pendiente</option><option value="CONFIRMADA">Confirmada</option></select>
+        </div>
+        <div class="adm-campo adm-campo--ancho"><label for="cMotivo">Motivo</label><input id="cMotivo" maxlength="150" autocomplete="off"></div>
+      </div>
+      <p class="adm-nota" id="notaCat" hidden></p>
+      <p class="adm-error" id="formError" role="alert" hidden></p>
+      <div class="adm-pie">
+        <button type="button" class="adm-btn adm-btn--sec" id="btnCancelar">Cancelar</button>
+        <button type="submit" class="adm-btn" id="btnGuardar">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Ventana: detalle de la cita -->
+  <dialog class="adm-dlg" id="dlgDet">
+    <h2>Detalle de la cita</h2>
+    <div id="detCuerpo"></div>
+    <div class="adm-pie"><button type="button" class="adm-btn adm-btn--sec" id="btnCerrarDet">Cerrar</button></div>
+  </dialog>
+
+  <p class="toast" id="toast" role="status" hidden></p>
+
+  <script src="js/api-cliente.js" charset="utf-8"></script>
+  <script src="js/admin-comun.js" charset="utf-8"></script>
+  <script src="js/citas-admin.js" charset="utf-8"></script>
+</body>
+</html>

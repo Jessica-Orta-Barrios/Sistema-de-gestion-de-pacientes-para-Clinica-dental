@@ -1,0 +1,18 @@
+/* Pantalla "Mis citas" (se suma a panel.css) */
+.encabezado{margin-bottom:1.2rem}
+.encabezado h1{margin:0;font-family:var(--fuente-titulo);font-size:clamp(2rem,4vw,2.8rem);color:var(--vino)}
+.encabezado p{margin:.2rem 0 0;color:var(--tinta-suave)}
+.filtros{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;background:var(--blanco);border-radius:14px;padding:1.1rem 1.4rem;box-shadow:0 6px 18px rgba(94,11,21,.08);margin-bottom:1.2rem}
+.filtros label{display:flex;flex-direction:column;gap:.3rem;font-size:.85rem;color:var(--tinta-suave)}
+.filtros input,.filtros select{padding:.6rem .8rem;border:1px solid var(--perla-oscuro);border-radius:9px;background:var(--perla);font:inherit;color:var(--tinta)}
+.filtros button{padding:.7rem 1.4rem;border:0;border-radius:9px;background:var(--vino);color:var(--blanco);font:inherit;cursor:pointer;transition:background .2s}
+.filtros button:hover{background:var(--rojo-antare)}
+.cuenta{margin:0 0 .6rem;color:var(--tinta-suave);font-size:.9rem}
+.cita--ext{grid-template-columns:110px 1fr auto auto}
+.cita__fecha{display:flex;flex-direction:column;line-height:1.1}
+.cita__fecha small{font-size:.85rem;font-weight:400;color:var(--tinta-suave);text-transform:capitalize}
+.acciones{display:flex;gap:.5rem}
+.btn-cancelar{padding:.55rem 1rem;border:1px solid var(--perla-oscuro);border-radius:9px;background:transparent;color:var(--vino);font:inherit;font-size:.9rem;cursor:pointer}
+.btn-cancelar:hover{background:var(--perla)}
+@media (max-width:860px){.cita--ext{grid-template-columns:90px 1fr}}
+.cita__fecha small{text-transform:none}.cita__fecha small::first-letter{text-transform:uppercase}

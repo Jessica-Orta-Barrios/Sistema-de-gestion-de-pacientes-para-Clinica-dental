@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANTARE | Panel de administración</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/citas.css">
+  <link rel="stylesheet" href="css/tratamientos.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral" id="lateral"></aside>
+
+    <main class="contenido">
+      <header class="saludo">
+        <p class="saludo__fecha" id="fecha"></p>
+        <h1 id="saludo">Bienvenido</h1>
+        <p class="saludo__texto">Resumen general de la clínica.</p>
+      </header>
+
+      <section class="resumen resumen--admin" aria-label="Indicadores">
+        <article class="dato"><span class="dato__num" id="nPacientes">0</span><span>Pacientes</span></article>
+        <article class="dato"><span class="dato__num" id="nDentistas">0</span><span>Dentistas</span></article>
+        <article class="dato"><span class="dato__num" id="nAtendidas">0</span><span>Citas atendidas</span></article>
+        <article class="dato"><span class="dato__num" id="nIngresos">$0.00</span><span>Ingresos totales</span></article>
+        <article class="dato"><span class="dato__num" id="nSaldo">$0.00</span><span>Saldo pendiente</span></article>
+      </section>
+
+      <div class="doble">
+        <section class="bloque">
+          <h2>Citas por estado</h2>
+          <ul class="barras" id="barras"></ul>
+          <p class="vacio" id="sinBarras" hidden>Aún no hay citas registradas.</p>
+        </section>
+        <section class="bloque">
+          <h2>Próximas citas</h2>
+          <ul class="lista" id="proximas"></ul>
+          <p class="vacio" id="sinProximas" hidden>No hay citas próximas.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <p class="toast" id="toast" role="status" hidden></p>
+
+  <script src="js/api-cliente.js"></script>
+  <script src="js/admin-comun.js"></script>
+  <script src="js/panel-admin.js"></script>
+</body>
+</html>

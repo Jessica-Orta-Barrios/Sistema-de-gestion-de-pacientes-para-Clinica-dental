@@ -1,0 +1,51 @@
+/* Estilos comunes de las pantallas de gestión del administrador (tablas, formularios, ventanas).
+   Clases con prefijo "adm-" para no chocar con panel.css / citas.css / tratamientos.css. */
+.adm-barra{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem}
+.adm-barra input{flex:1;min-width:220px;padding:.7rem 1rem;font:inherit;border:1px solid var(--perla-oscuro,#ead9dc);border-radius:10px;background:#fff}
+.adm-barra input:focus,.adm-campo input:focus,.adm-campo select:focus{outline:2px solid var(--vino,#5e0b15);outline-offset:1px}
+.adm-btn{padding:.65rem 1.2rem;font:inherit;font-weight:500;color:#fff;background:var(--rojo-antare,#e31b23);border:0;border-radius:10px;cursor:pointer}
+.adm-btn:hover{filter:brightness(.92)}
+.adm-btn:disabled{opacity:.45;cursor:not-allowed}
+.adm-btn--sec{color:var(--vino,#5e0b15);background:var(--perla,#f6ecee)}
+.adm-btn--mini{padding:.3rem .7rem;font-size:.85rem}
+.adm-btn--peligro{background:#8e1b22}
+.adm-tabla-wrap{overflow-x:auto}
+.adm-tabla{width:100%;border-collapse:collapse;font-size:.95rem}
+.adm-tabla th{text-align:left;padding:.7rem .8rem;color:var(--vino,#5e0b15);border-bottom:2px solid var(--perla-oscuro,#ead9dc);white-space:nowrap}
+.adm-tabla td{padding:.7rem .8rem;border-bottom:1px solid var(--perla-oscuro,#ead9dc);vertical-align:middle}
+.adm-tabla tr:hover td{background:var(--perla,#f6ecee)}
+.adm-acciones{display:flex;gap:.4rem;flex-wrap:wrap}
+.adm-pag{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem;color:var(--tinta-suave,#7a6166);font-size:.9rem}
+.adm-dlg{width:min(640px,94vw);max-height:90vh;padding:1.6rem;border:0;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);color:var(--tinta,#2a1216)}
+.adm-dlg::backdrop{background:rgba(58,6,13,.55)}
+.adm-dlg h2{margin:0 0 1rem;font-family:var(--fuente-titulo,Georgia,serif);color:var(--vino,#5e0b15);font-size:1.7rem}
+.adm-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.adm-campo{display:flex;flex-direction:column;gap:.3rem}
+.adm-campo--ancho{grid-column:1/-1}
+.adm-campo label{font-size:.9rem;color:var(--tinta-suave,#7a6166)}
+.adm-campo input,.adm-campo select{padding:.65rem .8rem;font:inherit;border:1px solid var(--perla-oscuro,#ead9dc);border-radius:8px}
+.adm-error{margin:.8rem 0 0;padding:.7rem 1rem;border-left:3px solid var(--rojo-antare,#e31b23);background:#fdeeee;border-radius:6px;font-size:.9rem}
+.adm-pie{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1.3rem}
+.adm-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:.6rem 0 1rem}
+.adm-kpi{padding:.7rem .9rem;border-radius:10px;background:var(--perla,#f6ecee);text-align:center}
+.adm-kpi b{display:block;font-family:var(--fuente-titulo,Georgia,serif);font-size:1.5rem;color:var(--vino,#5e0b15)}
+.adm-dlg h3{margin:1.2rem 0 .4rem;font-size:1rem;color:var(--vino,#5e0b15)}
+.adm-lista{list-style:none;margin:0;padding:0}
+.adm-lista li{padding:.5rem 0;border-top:1px solid var(--perla-oscuro,#ead9dc);font-size:.92rem}
+.adm-lista li:first-child{border-top:0}
+.adm-lista small{color:var(--tinta-suave,#7a6166)}
+@media (max-width:620px){.adm-grid{grid-template-columns:1fr}.adm-kpis{grid-template-columns:1fr}}
+
+/* ---- Filtros y botones extra (módulo de citas) ---- */
+.adm-barra select,.adm-barra input[type=date]{padding:.65rem .8rem;font:inherit;border:1px solid var(--perla-oscuro,#ead9dc);border-radius:10px;background:#fff;min-width:150px}
+.adm-barra label{display:flex;flex-direction:column;gap:.2rem;font-size:.8rem;color:var(--tinta-suave,#7a6166)}
+.adm-barra .adm-btn{align-self:flex-end}
+.adm-btn--ok{background:#2f7a4d}
+.adm-btn--aviso{background:#a3731a}
+.adm-fila-trat{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.adm-agregar{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+.adm-agregar select,.adm-agregar input{padding:.55rem .7rem;font:inherit;border:1px solid var(--perla-oscuro,#ead9dc);border-radius:8px}
+.adm-agregar select{flex:1;min-width:180px}
+.adm-agregar input{width:130px}
+.adm-nota{margin:.3rem 0 0;font-size:.82rem;color:var(--tinta-suave,#7a6166)}
+body[data-modulo] .adm-tabla th, body[data-modulo] .adm-tabla td { padding-left: .6rem; padding-right: .6rem; } body[data-modulo] .adm-tabla td:last-child, body[data-modulo=pagos] .adm-tabla td:first-child, body[data-modulo=pagos] .adm-tabla td:nth-child(6) { white-space: nowrap; } body[data-modulo] .adm-tabla-wrap { overflow-x: auto; }

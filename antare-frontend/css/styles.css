@@ -1,0 +1,122 @@
+/* ===== ANTARE · Paleta tomada del logo (rojo + blanco) llevada a vino ===== */
+:root {
+  --vino-profundo: #3a060d;
+  --vino:          #5e0b15;
+  --vino-medio:    #7d1120;
+  --rojo-antare:   #e31b23;
+  --blanco:        #ffffff;
+  --perla:         #f6ecee;
+  --texto-suave:   rgba(255,255,255,.72);
+  --linea:         rgba(255,255,255,.22);
+  --fuente-titulo: "Cormorant Garamond", Georgia, serif;
+  --fuente-cuerpo: "Jost", "Segoe UI", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: var(--fuente-cuerpo);
+  background: var(--vino-profundo);
+  color: var(--blanco);
+  -webkit-font-smoothing: antialiased;
+}
+
+.pantalla { position: relative; min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+
+/* ----- Fondo vino con degradado ----- */
+.acceso {
+  grid-column: 2;
+  display: flex; align-items: center; justify-content: center;
+  padding: 3rem 2rem;
+  background:
+    radial-gradient(900px 500px at 85% 10%, var(--vino-medio) 0%, transparent 60%),
+    linear-gradient(160deg, var(--vino) 0%, var(--vino-profundo) 100%);
+}
+.acceso__marco { width: 100%; max-width: 400px; }
+.acceso__logo {
+  width: 92px; height: 92px; display: block; margin-bottom: 1.4rem;
+  border-radius: 50%; box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 10px 30px rgba(0,0,0,.35);
+}
+h1 {
+  font-family: var(--fuente-titulo); font-weight: 600;
+  font-size: clamp(2rem, 3.2vw, 2.7rem); line-height: 1.1; margin: 0 0 .4rem;
+}
+.acceso__sub { margin: 0 0 1.8rem; color: var(--texto-suave); font-weight: 300; }
+
+/* ----- Portada con corte diagonal ----- */
+.portada {
+  position: absolute; inset: 0 auto 0 0; width: 58%;
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+  background: var(--vino);
+}
+.portada img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 20%; display: block; }
+.portada::after { /* filo rojo del logo sobre el corte */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to right, transparent 94%, rgba(227,27,35,.25));
+}
+
+/* ----- Selector de rol ----- */
+.roles { border: 0; padding: 0; margin: 0 0 1.4rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.roles legend { padding: 0; margin-bottom: .6rem; font-size: .9rem; color: var(--texto-suave); }
+.roles label { position: relative; }
+.roles input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.roles span {
+  display: block; text-align: center; padding: .7rem .3rem; font-size: .88rem; font-weight: 400;
+  border: 1px solid var(--linea); margin-left: -1px; transition: background .2s, color .2s;
+}
+.roles label:first-of-type span { border-radius: 8px 0 0 8px; margin-left: 0; }
+.roles label:last-of-type span  { border-radius: 0 8px 8px 0; }
+.roles input:checked + span { background: var(--blanco); color: var(--vino); border-color: var(--blanco); font-weight: 500; }
+.roles input:focus-visible + span { outline: 2px solid var(--blanco); outline-offset: 3px; }
+
+/* ----- Campos ----- */
+.campo { margin-bottom: 1.1rem; }
+.campo label { display: block; margin-bottom: .4rem; font-size: .9rem; color: var(--texto-suave); }
+.campo input {
+  width: 100%; padding: .85rem 1rem; font: inherit; color: var(--blanco);
+  background: rgba(255,255,255,.08); border: 1px solid var(--linea); border-radius: 8px;
+  transition: border-color .2s, background .2s;
+}
+.campo input::placeholder { color: rgba(255,255,255,.4); }
+.campo input:focus { outline: none; border-color: var(--blanco); background: rgba(255,255,255,.14); }
+.campo.invalido input { border-color: #ff8a8f; }
+.campo__pass { position: relative; }
+.campo__pass input { padding-right: 4.2rem; }
+.campo__pass button {
+  position: absolute; right: .5rem; top: 50%; transform: translateY(-50%);
+  background: none; border: 0; color: var(--texto-suave); font: inherit; font-size: .85rem; cursor: pointer; padding: .4rem .6rem;
+}
+.campo__pass button:hover { color: var(--blanco); }
+.campo__pass button:focus-visible { outline: 2px solid var(--blanco); border-radius: 6px; }
+.error { display: block; min-height: 1rem; margin-top: .3rem; color: #ffb3b6; font-size: .8rem; }
+
+.aviso { margin: 0 0 1rem; padding: .8rem 1rem; border-radius: 8px; font-size: .9rem; background: rgba(0,0,0,.28); border-left: 3px solid var(--rojo-antare); }
+.aviso.ok { border-left-color: #7fd69a; }
+
+/* ----- Botón ----- */
+.boton {
+  width: 100%; padding: .95rem 1rem; font: inherit; font-weight: 500; font-size: 1rem; letter-spacing: .02em;
+  color: var(--blanco); background: var(--rojo-antare); border: 0; border-radius: 8px; cursor: pointer;
+  box-shadow: 0 8px 22px rgba(227,27,35,.35); transition: background .2s, transform .1s;
+}
+.boton:hover { background: #c9141c; }
+.boton:active { transform: translateY(1px); }
+.boton:focus-visible { outline: 2px solid var(--blanco); outline-offset: 3px; }
+.boton:disabled { opacity: .55; cursor: not-allowed; }
+
+.acceso__pie { margin: 1.6rem 0 0; font-size: .82rem; color: var(--texto-suave); font-weight: 300; }
+
+/* ----- Entrada única al cargar ----- */
+@media (prefers-reduced-motion: no-preference) {
+  .acceso__marco { animation: entrar .7s ease-out both; }
+  @keyframes entrar { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+}
+
+/* ----- Tablet y móvil ----- */
+@media (max-width: 860px) {
+  .pantalla { display: block; }
+  .portada { position: relative; width: 100%; height: 190px; clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%); }
+  .portada img { object-position: 50% 35%; }
+  .acceso { padding: 2rem 1.4rem 3rem; min-height: calc(100vh - 190px); align-items: flex-start; }
+  .acceso__logo { margin-top: -3.6rem; position: relative; }
+}

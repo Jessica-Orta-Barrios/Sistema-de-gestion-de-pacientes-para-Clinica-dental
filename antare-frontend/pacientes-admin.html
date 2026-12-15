@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANTARE | Pacientes</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/citas.css">
+  <link rel="stylesheet" href="css/tratamientos.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/admin-modulos.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral" id="lateral"></aside>
+
+    <main class="contenido">
+      <header class="saludo">
+        <p class="saludo__fecha">Administración</p>
+        <h1>Pacientes</h1>
+        <p class="saludo__texto">Consulta, registra y actualiza a los pacientes de la clínica.</p>
+      </header>
+
+      <section class="bloque">
+        <div class="adm-barra">
+          <input id="buscar" type="search" placeholder="Buscar por nombre, teléfono o correo" aria-label="Buscar pacientes">
+          <button type="button" class="adm-btn" id="btnNuevo">Nuevo paciente</button>
+        </div>
+        <div class="adm-tabla-wrap">
+          <table class="adm-tabla">
+            <thead><tr><th>Paciente</th><th>Edad</th><th>Teléfono</th><th>Correo</th><th>Acciones</th></tr></thead>
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+        <p class="vacio" id="sinFilas" hidden>No se encontraron pacientes.</p>
+        <div class="adm-pag">
+          <button type="button" class="adm-btn adm-btn--sec adm-btn--mini" id="ant">Anterior</button>
+          <span id="pagInfo"></span>
+          <button type="button" class="adm-btn adm-btn--sec adm-btn--mini" id="sig">Siguiente</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Ventana: nuevo / editar -->
+  <dialog class="adm-dlg" id="dlgForm">
+    <h2 id="formTitulo">Nuevo paciente</h2>
+    <form id="form" novalidate>
+      <div class="adm-grid">
+        <div class="adm-campo"><label for="fNombre">Nombre *</label><input id="fNombre" maxlength="40" autocomplete="off"></div>
+        <div class="adm-campo"><label for="fPaterno">Apellido paterno *</label><input id="fPaterno" maxlength="40" autocomplete="off"></div>
+        <div class="adm-campo"><label for="fMaterno">Apellido materno</label><input id="fMaterno" maxlength="40" autocomplete="off"></div>
+        <div class="adm-campo"><label for="fNacimiento">Fecha de nacimiento *</label><input id="fNacimiento" type="date"></div>
+        <div class="adm-campo"><label for="fTelefono">Teléfono * (10 a 15 dígitos)</label><input id="fTelefono" inputmode="numeric" maxlength="15" autocomplete="off"></div>
+        <div class="adm-campo"><label for="fCorreo">Correo electrónico</label><input id="fCorreo" type="email" maxlength="80" autocomplete="off"></div>
+      </div>
+      <p class="adm-error" id="formError" role="alert" hidden></p>
+      <div class="adm-pie">
+        <button type="button" class="adm-btn adm-btn--sec" id="btnCancelar">Cancelar</button>
+        <button type="submit" class="adm-btn" id="btnGuardar">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Ventana: expediente -->
+  <dialog class="adm-dlg" id="dlgExp">
+    <h2>Expediente del paciente</h2>
+    <div id="expCuerpo"></div>
+    <div class="adm-pie"><button type="button" class="adm-btn adm-btn--sec" id="btnCerrarExp">Cerrar</button></div>
+  </dialog>
+
+  <p class="toast" id="toast" role="status" hidden></p>
+
+  <script src="js/api-cliente.js" charset="utf-8"></script>
+  <script src="js/admin-comun.js" charset="utf-8"></script>
+  <script src="js/pacientes-admin.js" charset="utf-8"></script>
+</body>
+</html>

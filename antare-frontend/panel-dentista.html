@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANTARE | Panel del dentista</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral">
+      <div class="marca">
+        <img src="img/logo.png" alt="Logo de ANTARE">
+        <strong>ANTARE</strong>
+        <small>Odontología integral y ortodoncia</small>
+      </div>
+
+      <nav class="menu" aria-label="Menú principal">
+        <a href="panel-dentista.html" class="activo" aria-current="page">Inicio</a>
+        <a href="citas-dentista.html">Citas</a>
+        <a href="pacientes-dentista.html">Pacientes</a>
+        <a href="historial-dentista.html">Historial clínico</a>
+        <a href="tratamientos-dentista.html">Tratamientos</a>
+      </nav>
+
+      <div class="sesion">
+        <p class="sesion__rol">Dentista</p>
+        <p class="sesion__correo" id="usuarioCorreo"></p>
+        <button type="button" id="btnSalir">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="contenido">
+      <header class="saludo">
+        <p class="saludo__fecha" id="fecha"></p>
+        <h1 id="saludo">Bienvenido</h1>
+        <p class="saludo__texto">Estas son sus citas de hoy.</p>
+      </header>
+
+      <section class="resumen" aria-label="Resumen del día">
+        <article class="dato"><span class="dato__num" id="totHoy">0</span><span>Citas de hoy</span></article>
+        <article class="dato"><span class="dato__num" id="totPorAtender">0</span><span>Por atender</span></article>
+        <article class="dato"><span class="dato__num" id="totAtendidas">0</span><span>Atendidas</span></article>
+      </section>
+
+      <section class="agenda">
+        <h2>Agenda de hoy</h2>
+        <ul class="lista" id="listaCitas"></ul>
+        <p class="vacio" id="vacio" hidden></p>
+      </section>
+    </main>
+  </div>
+
+  <p class="toast" id="toast" role="status" hidden></p>
+
+  <script src="js/api-cliente.js"></script>
+  <script src="js/panel-dentista.js"></script>
+</body>
+</html>

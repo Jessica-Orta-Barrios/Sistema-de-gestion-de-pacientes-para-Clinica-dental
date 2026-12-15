@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANTARE | Tratamientos</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/citas.css">
+  <link rel="stylesheet" href="css/tratamientos.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/admin-modulos.css">
+</head>
+<body data-modulo="tratamientos">
+  <div class="app">
+    <aside class="lateral" id="lateral"></aside>
+    <main class="contenido">
+      <header class="saludo">
+        <p class="saludo__fecha">Administración</p>
+        <h1>Tratamientos</h1>
+        <p class="saludo__texto">Mantén el catálogo y sus costos.</p>
+      </header>
+      <section class="bloque">
+        <div class="adm-barra">
+          <input id="buscar" type="search" placeholder="Buscar" aria-label="Buscar en tratamientos">
+          <button type="button" class="adm-btn" id="btnNuevo">Nuevo tratamiento</button>
+        </div>
+        <div class="adm-tabla-wrap">
+          <table class="adm-tabla"><thead><tr><th>Tratamiento</th><th>Descripción</th><th>Caso</th><th>Costo</th><th>Acciones</th></tr></thead><tbody id="filas"></tbody></table>
+        </div>
+        <p class="vacio" id="sinFilas" hidden>No hay registros que mostrar.</p>
+        <div class="adm-pag">
+          <button type="button" class="adm-btn adm-btn--sec adm-btn--mini" id="ant">Anterior</button>
+          <span id="pagInfo"></span>
+          <button type="button" class="adm-btn adm-btn--sec adm-btn--mini" id="sig">Siguiente</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog class="adm-dlg" id="dlgForm">
+    <h2 id="formTitulo"></h2>
+    <form id="form" novalidate>
+      <div class="adm-grid" id="campos"></div>
+      <p class="adm-error" id="formError" role="alert" hidden></p>
+      <div class="adm-pie">
+        <button type="button" class="adm-btn adm-btn--sec" id="btnCancelar">Cancelar</button>
+        <button type="submit" class="adm-btn" id="btnGuardar">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+  <p class="toast" id="toast" role="status" hidden></p>
+  <script src="js/api-cliente.js" charset="utf-8"></script>
+  <script src="js/admin-comun.js" charset="utf-8"></script>
+  <script src="js/modulos-admin.js" charset="utf-8"></script>
+</body>
+</html>

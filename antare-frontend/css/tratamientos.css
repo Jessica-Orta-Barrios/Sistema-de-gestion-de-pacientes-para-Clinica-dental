@@ -1,0 +1,15 @@
+/* Pantalla Tratamientos (se suma a panel.css y citas.css) */
+.bloque{background:var(--blanco);border-radius:18px;padding:1.6rem 1.8rem;box-shadow:0 6px 18px rgba(94,11,21,.08);margin-bottom:1.2rem}
+.bloque h2{margin:0 0 1rem;font-family:var(--fuente-titulo);font-size:1.7rem;color:var(--vino)}
+.bloque .filtros{box-shadow:none;padding:0;margin:1rem 0 0;background:transparent}
+.bloque .filtros select{min-width:220px}
+.item{display:grid;grid-template-columns:1fr auto auto;gap:1rem;align-items:center;padding:.9rem 0;border-top:1px solid var(--perla-oscuro)}
+.item:first-child{border-top:0}
+.item p{margin:0}
+.item__tipo{font-weight:500}
+.item__desc{font-size:.9rem;font-weight:300;color:var(--tinta-suave)}
+.item__costo{font-family:var(--fuente-titulo);font-size:1.4rem;font-weight:700;color:var(--vino)}
+.total{margin:.8rem 0 0;text-align:right;color:var(--tinta-suave)}
+.total strong{font-family:var(--fuente-titulo);font-size:1.5rem;color:var(--vino)}
+.buscador{width:100%;max-width:340px;padding:.65rem .9rem;border:1px solid var(--perla-oscuro);border-radius:9px;background:var(--perla);font:inherit}
+@media (max-width:860px){.item{grid-template-columns:1fr auto}}

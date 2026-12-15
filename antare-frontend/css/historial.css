@@ -1,0 +1,12 @@
+/* Pantalla Historial clínico (se suma a panel.css, citas.css y tratamientos.css) */
+.item--pac{grid-template-columns:1fr auto auto}
+.badge-hist{padding:.3rem .8rem;border-radius:999px;font-size:.8rem;font-weight:500;background:var(--perla);color:var(--tinta-suave)}
+.badge-hist.con{background:var(--vino);color:var(--blanco)}
+.form-hist{display:grid;gap:1rem}
+.form-hist label{display:flex;flex-direction:column;gap:.35rem;font-size:.9rem;color:var(--tinta-suave)}
+.form-hist textarea{min-height:96px;padding:.7rem .9rem;border:1px solid var(--perla-oscuro);border-radius:10px;background:var(--perla);font:inherit;color:var(--tinta);resize:vertical}
+.form-hist textarea:focus{background:var(--blanco)}
+.form-hist .pie{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.form-hist .pie small{color:var(--tinta-suave)}
+.form-hist button{padding:.75rem 1.6rem;border:0;border-radius:9px;background:var(--vino);color:var(--blanco);font:inherit;cursor:pointer;transition:background .2s}
+.form-hist button:hover{background:var(--rojo-antare)}

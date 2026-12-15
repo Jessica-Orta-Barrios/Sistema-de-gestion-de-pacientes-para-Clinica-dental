@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANTARE | Tratamientos</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/citas.css">
+  <link rel="stylesheet" href="css/tratamientos.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral">
+      <div class="marca">
+        <img src="img/logo.png" alt="Logo de ANTARE">
+        <strong>ANTARE</strong>
+        <small>Odontología integral y ortodoncia</small>
+      </div>
+      <nav class="menu" aria-label="Menú principal">
+        <a href="panel-dentista.html">Inicio</a>
+        <a href="citas-dentista.html">Citas</a>
+        <a href="pacientes-dentista.html">Pacientes</a>
+        <a href="historial-dentista.html">Historial clínico</a>
+        <a href="tratamientos-dentista.html" class="activo" aria-current="page">Tratamientos</a>
+      </nav>
+      <div class="sesion">
+        <p class="sesion__rol">Dentista</p>
+        <p class="sesion__correo" id="usuarioCorreo"></p>
+        <button type="button" id="btnSalir">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="contenido">
+      <header class="encabezado">
+        <h1>Tratamientos</h1>
+        <p>Asigna tratamientos a tus citas y consulta el catálogo de la clínica.</p>
+      </header>
+
+      <section class="bloque">
+        <h2>Tratamientos de una cita</h2>
+        <label class="filtros" style="display:block">
+          <span style="font-size:.85rem;color:var(--tinta-suave)">Cita</span><br>
+          <select id="selCita"></select>
+        </label>
+        <div id="detalleCita" hidden>
+          <ul class="lista" id="listaAsignados"></ul>
+          <p class="vacio" id="sinAsignados" hidden>Esta cita aún no tiene tratamientos.</p>
+          <p class="total">Total: <strong id="totalCita">$0.00</strong></p>
+          <form class="filtros" id="formAsignar">
+            <label>Tratamiento <select id="selTrat" required></select></label>
+            <label>Costo (opcional) <input type="number" id="inCosto" min="0" step="0.01" placeholder="Costo del catálogo"></label>
+            <button type="submit">Asignar</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="bloque">
+        <h2>Catálogo</h2>
+        <input class="buscador" id="buscar" type="search" placeholder="Buscar tratamiento…" aria-label="Buscar tratamiento">
+        <ul class="lista" id="catalogo" style="margin-top:.8rem"></ul>
+        <p class="vacio" id="vacioCat" hidden>No hay tratamientos que coincidan.</p>
+      </section>
+    </main>
+  </div>
+  <p class="toast" id="toast" role="status" hidden></p>
+
+  <script src="js/api-cliente.js"></script>
+  <script src="js/dentista-comun.js"></script>
+  <script src="js/tratamientos-dentista.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANTARE | Historial clínico</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/panel.css">
+  <link rel="stylesheet" href="css/citas.css">
+  <link rel="stylesheet" href="css/tratamientos.css">
+  <link rel="stylesheet" href="css/historial.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral">
+      <div class="marca">
+        <img src="img/logo.png" alt="Logo de ANTARE">
+        <strong>ANTARE</strong>
+        <small>Odontología integral y ortodoncia</small>
+      </div>
+      <nav class="menu" aria-label="Menú principal">
+        <a href="panel-dentista.html">Inicio</a>
+        <a href="citas-dentista.html">Citas</a>
+        <a href="pacientes-dentista.html">Pacientes</a>
+        <a href="historial-dentista.html" class="activo" aria-current="page">Historial clínico</a>
+        <a href="tratamientos-dentista.html">Tratamientos</a>
+      </nav>
+      <div class="sesion">
+        <p class="sesion__rol">Dentista</p>
+        <p class="sesion__correo" id="usuarioCorreo"></p>
+        <button type="button" id="btnSalir">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="contenido">
+      <header class="encabezado">
+        <h1>Historial clínico</h1>
+        <p>Crea o actualiza el historial de los pacientes que atiendes.</p>
+      </header>
+
+      <section class="bloque">
+        <h2>Mis pacientes</h2>
+        <ul class="lista" id="listaPacientes"></ul>
+        <p class="vacio" id="vacio" hidden>Aún no tienes pacientes con cita.</p>
+      </section>
+
+      <section class="bloque" id="editor" hidden>
+        <h2 id="tituloEditor">Historial</h2>
+        <form class="form-hist" id="formHist">
+          <label>Diagnóstico *
+            <textarea id="fDiag" maxlength="250" required></textarea>
+          </label>
+          <label>Alergias
+            <textarea id="fAlerg" maxlength="200"></textarea>
+          </label>
+          <label>Enfermedades
+            <textarea id="fEnf" maxlength="200"></textarea>
+          </label>
+          <div class="pie"><small id="infoApertura"></small><button type="submit" id="btnGuardar">Guardar historial</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <p class="toast" id="toast" role="status" hidden></p>
+
+  <script src="js/api-cliente.js"></script>
+  <script src="js/dentista-comun.js"></script>
+  <script src="js/historial-dentista.js"></script>
+</body>
+</html>
